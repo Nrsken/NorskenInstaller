@@ -1,0 +1,23 @@
+package-as: NorskenInstaller
+enable-nolib-creation: no
+
+required-dependencies:
+    - norskencore
+
+move-folders:
+    NorskenInstaller/NorskenInstaller_Options: NorskenInstaller_Options
+
+ignore:
+    - README.md
+    - .git/
+    - .github/
+    - .vscode/
+    - .claude/
+    - .pkgmeta
+    - release.sh
+    - VERSION
+    - .gitignore
+    - .gitattributes
+    - .wowluarc.json
+    - .Types/
+    - .Source/

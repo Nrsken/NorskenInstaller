@@ -1,0 +1,14 @@
+## Interface: 120107
+## Title: |cffff8000Norsken|r|cffb3b3b3Installer Options|r
+## Notes: The installer's window and the setup it imports. Stores no data.
+## Category: |cffe51039Norsken|r |cffb3b3b3Addons|r
+## Group: NorskenInstaller
+## Version: @project-version@
+## Author: Norsken
+## IconTexture: Interface\AddOns\NorskenInstaller\Media\Logo\LogoInstaller.png
+## LoadOnDemand: 1
+## OptionalDeps: NorskenCore, NorskenCore_Options, NorskenInstaller
+# says why when NorskenCore is missing or off, see the file
+Bootstrap.lua [Bootstrap]
+Locales\Locales.xml
+Installer.xml

@@ -1,0 +1,45 @@
+{
+    "ignore": [],
+    "library": [
+        "../NorskenCore/"
+    ],
+    "flavors": [
+        "retail"
+    ],
+    "globals": {
+        "read": [
+            "BigWigsAPI",
+            "Details",
+            "HidingBarAddon",
+            "MSG",
+            "NorskenAurasAPI",
+            "NorskenCore",
+            "NorskenUIAPI",
+            "Platynator",
+            "_G"
+        ],
+        "write": [
+            "NorskenInstaller"
+        ]
+    },
+    "hint": {
+        "enable": true,
+        "parameterNames": false,
+        "variableTypes": false,
+        "functionReturnTypes": false,
+        "forVariableTypes": false,
+        "parameterTypes": false,
+        "chainedReturnTypes": false
+    },
+    "codeLens": {
+        "enable": true,
+        "references": false,
+        "implementations": false,
+        "overrides": true
+    },
+    "diagnostics": {
+        "disable": [
+            "inject-field"
+        ]
+    }
+}

@@ -1,0 +1,26 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+
+    <Script file="Shared.lua" />
+    <Script file="Data\EditMode.lua" />
+    <Script file="Data\NorskenUI.lua" />
+    <Script file="Data\NorskenAuras.lua" />
+    <Script file="Data\Details.lua" />
+    <Script file="Data\Platynator.lua" />
+    <Script file="Data\BigWigs.lua" />
+    <Script file="Data\HidingBar.lua" />
+    <Script file="Data\MinimapStats.lua" />
+    <!-- The window lists the addons in this order -->
+    <Script file="Imports\EditMode.lua" />
+    <Script file="Imports\NorskenUI.lua" />
+    <Script file="Imports\NorskenAuras.lua" />
+    <Script file="Imports\Details.lua" />
+    <Script file="Imports\Platynator.lua" />
+    <Script file="Imports\BigWigs.lua" />
+    <Script file="Imports\HidingBar.lua" />
+    <Script file="Imports\MinimapStats.lua" />
+    <!-- The page builds its step bar on the window -->
+    <Script file="Window.lua" />
+    <Script file="Banner.lua" />
+    <Script file="Page.lua" />
+</Ui>

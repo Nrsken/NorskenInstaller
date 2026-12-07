@@ -1,0 +1,17 @@
+## Interface: 120107
+## Title: |cffff8000Norsken|r|cffb3b3b3Installer|r
+## Group: NorskenInstaller
+## Notes: Imports Norsken's setup: NorskenUI, NorskenAuras, Edit Mode and the addons around them
+## Category: |cffe51039Norsken|r |cffb3b3b3Addons|r
+## Version: @project-version@
+## Author: Norsken
+## IconTexture: Interface\AddOns\NorskenInstaller\Media\Logo\LogoInstaller.png
+## SavedVariables: NorskenInstallerDB
+## AddonCompartmentFunc: NorskenInstaller_OnCompartmentClick
+## Dependencies: NorskenCore
+## X-NorskenCore-Minimum: 1
+## OptionalDeps: NorskenUI
+
+Core\Init.lua
+Core\Defaults.lua
+Core\Commands.lua
