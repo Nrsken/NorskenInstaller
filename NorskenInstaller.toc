@@ -9,7 +9,7 @@
 ## SavedVariables: NorskenInstallerDB
 ## AddonCompartmentFunc: NorskenInstaller_OnCompartmentClick
 ## Dependencies: NorskenCore
-## X-NorskenCore-Minimum: 1
+## X-NorskenCore-Minimum: 2
 ## OptionalDeps: NorskenUI
 
 Core\Init.lua
