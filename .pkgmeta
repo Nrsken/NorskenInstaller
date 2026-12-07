@@ -1,6 +1,10 @@
 package-as: NorskenInstaller
 enable-nolib-creation: no
 
+manual-changelog:
+    filename: CHANGELOG.md
+    markup-type: markdown
+
 required-dependencies:
     - norskencore
 
