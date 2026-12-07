@@ -1,5 +1,5 @@
 ## Interface: 120107
-## Title: |cffff8000Norsken|r|cffb3b3b3Installer|r
+## Title: |cff5585ffNorsken|r|cffb3b3b3Installer|r
 ## Group: NorskenInstaller
 ## Notes: Imports Norsken's setup: NorskenUI, NorskenAuras, Edit Mode and the addons around them
 ## Category: |cffe51039Norsken|r |cffb3b3b3Addons|r

@@ -18,7 +18,7 @@ L['%d of %d steps left'] = true
 L['Leave this step out, its Import still works later.'] = true
 
 -- Home
-L['Norsken Setup'] = true
+L['Norsken UI Installer'] = true
 L["Everything's imported"] = true
 L['All at once'] = true
 L["Imports everything you don't have yet, one addon after the other."] = true

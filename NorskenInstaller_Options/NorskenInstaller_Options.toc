@@ -1,5 +1,5 @@
 ## Interface: 120107
-## Title: |cffff8000Norsken|r|cffb3b3b3Installer Options|r
+## Title: |cff5585ffNorsken|r|cffb3b3b3Installer Options|r
 ## Notes: The installer's window and the setup it imports. Stores no data.
 ## Category: |cffe51039Norsken|r |cffb3b3b3Addons|r
 ## Group: NorskenInstaller

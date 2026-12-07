@@ -314,7 +314,7 @@ local function BuildHome(page)
     if waiting > 0 then
         status = StepsLeft(waiting)
     end
-    local card = StatusCard(page, L['Norsken Setup'], status)
+    local card = StatusCard(page, L['Norsken UI Installer'], status)
 
     card:Separator()
 
@@ -407,7 +407,7 @@ local function BuildStep(page, import)
             local state = StateOf(import, entry)
             local row = card:Row(theme.rowHeight)
             row:Icon({
-                width = 'fill',
+                width = 0.6,
                 size = GROUP_ICON,
                 rowHeight = theme.rowHeight,
                 texture = entry.icon,
@@ -420,7 +420,7 @@ local function BuildStep(page, import)
                 },
             })
             row:Button(ACTION[state], {
-                fixedWidth = BUTTON_WIDTH,
+                width = 0.4,
                 height = BUTTON_HEIGHT,
                 yOffset = BUTTON_Y,
                 conditions = { import.key },

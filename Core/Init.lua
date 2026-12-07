@@ -6,7 +6,7 @@ local LibStub = LibStub
 local _G = _G
 
 local NorskenCore = _G.NorskenCore --[[@as NorskenCore]]
-local ACCENT = { 1, 0.5, 0 }
+local ACCENT = { 0.33, 0.52, 1, 1 }
 
 NorskenCore:NewAddon(NRSKNUI, addonName, function()
     return NRSKNUI.db and NRSKNUI.db.global.Theme
