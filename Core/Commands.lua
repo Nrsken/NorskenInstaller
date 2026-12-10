@@ -5,6 +5,10 @@ local NRSKNUI = _G.NorskenInstaller
 
 NRSKNUI:RegisterCommands({ '/ninstall' })
 
+NRSKNUI:RegisterBindings({
+    NORSKENINSTALLER_TOGGLE = 'Toggle Options',
+})
+
 function _G.NorskenInstaller_OnCompartmentClick()
     NRSKNUI:ToggleOptions()
 end

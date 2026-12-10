@@ -47,6 +47,7 @@ L['Not on this character'] = true
 L['Imported'] = true
 L['Import'] = true
 L['Import Again'] = true
+L['Export'] = true
 L['Update'] = true
 L['Apply'] = true
 L['Skipped'] = true

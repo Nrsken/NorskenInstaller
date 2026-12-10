@@ -28,6 +28,7 @@ local PROGRESS_HEIGHT = 2
 local BUTTON_HEIGHT = 28
 local BANNER_HEIGHT = 48
 local GROUP_ICON = 28
+local EXPORT_ICON = 16
 
 local BUTTON_Y = (BUTTON_HEIGHT - theme.rowHeight) / 2
 
@@ -89,16 +90,22 @@ local running = false
 
 ---@param import NorskenInstaller.Import
 ---@param entry NorskenInstaller.Entry
+local function RecordKey(import, entry)
+    return import.key .. ':' .. entry.name
+end
+
+-- Asks the addon each time, as a profile can be deleted or switched off after the import
+---@param import NorskenInstaller.Import
+---@param entry NorskenInstaller.Entry
 local function StateOf(import, entry)
-    local key = import.key .. ':' .. entry.name
-    local imported = NRSKNUI.db.global.Imported[key]
+    local imported = NRSKNUI.db.global.Imported[RecordKey(import, entry)]
     if not IsAddOnLoaded(import.addon) then
         return 'missing'
-    elseif not imported then
+    elseif not imported or import.Has and not import.Has(entry) then
         return 'new'
     elseif imported ~= entry.version then
         return 'outdated'
-    elseif import.perCharacter and NRSKNUI.db.char.Applied[key] ~= entry.version then
+    elseif import.IsActive and not import.IsActive(entry) then
         return 'apply'
     end
     return 'done'
@@ -138,17 +145,35 @@ local function ShowStep(key)
     window:ShowPage(PAGE, { itemKey = key })
 end
 
+-- Only a dev addon fills DevExporters, so players never see it
+---@param row KajiGUIFluentRow
+---@param import NorskenInstaller.Import
+---@param entry NorskenInstaller.Entry
+---@param yOffset number
+local function AddExportButton(row, import, entry, yOffset)
+    local export = NRSKNUI.DevExporters and NRSKNUI.DevExporters[import.key]
+    if not export then return end
+
+    row:Button('', {
+        fixedWidth = BUTTON_HEIGHT,
+        height = BUTTON_HEIGHT,
+        yOffset = yOffset,
+        image = MEDIA .. 'external-link.png',
+        imageSize = EXPORT_ICON,
+        tooltip = L['Export'],
+        callback = function() export(entry) end,
+    })
+end
+
 -- Import --
 
 ---@param import NorskenInstaller.Import
 ---@param entry NorskenInstaller.Entry
 ---@param done fun(ok: boolean)
 local function Run(import, entry, done)
-    local key = import.key .. ':' .. entry.name
     local function Finish(ok)
         if ok then
-            NRSKNUI.db.global.Imported[key] = entry.version
-            NRSKNUI.db.char.Applied[key] = entry.version
+            NRSKNUI.db.global.Imported[RecordKey(import, entry)] = entry.version
             NRSKNUI.db.char.Skipped[import.key] = nil
             NRSKNUI.reloadPending = NRSKNUI.reloadPending or import.needsReload
         end
@@ -407,7 +432,7 @@ local function BuildStep(page, import)
             local state = StateOf(import, entry)
             local row = card:Row(theme.rowHeight)
             row:Icon({
-                width = 0.6,
+                width = 'fill',
                 size = GROUP_ICON,
                 rowHeight = theme.rowHeight,
                 texture = entry.icon,
@@ -419,6 +444,7 @@ local function BuildStep(page, import)
                     description = format(L['%s · Updated %s'], StatusText(state), FormatShortDate(unpack(entry.updated))),
                 },
             })
+            AddExportButton(row, import, entry, BUTTON_Y)
             row:Button(ACTION[state], {
                 width = 0.4,
                 height = BUTTON_HEIGHT,
@@ -438,12 +464,13 @@ local function BuildStep(page, import)
 
         local row = card:Row(theme.rowHeight)
         row:Text(nil, {
-            width = 0.6,
+            width = 'fill',
             autoHeight = true,
             text = NRSKNUI:ColorText(L['Latest Update: '], theme.textMuted) .. FormatShortDate(unpack(entry.updated)),
             bgMode = 'hide',
         })
 
+        AddExportButton(row, import, entry, -3)
         row:Button(ACTION[state], {
             width = 0.4,
             height = BUTTON_HEIGHT,

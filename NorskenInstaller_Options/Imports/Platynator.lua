@@ -12,9 +12,14 @@ tinsert(NRSKNUI.Imports, {
     color = '6dc701',
     Open = function() SlashCmdList.Platynator('') end,
     -- Its profile switch is private, but an import overwrites the profile and switches to it
-    perCharacter = true,
     Import = function(entry, done)
         _G.Platynator.API.ImportString(entry.text, entry.name)
         done(true)
+    end,
+    Has = function(entry)
+        return _G.PLATYNATOR_CONFIG.Profiles[entry.name] ~= nil
+    end,
+    IsActive = function(entry)
+        return _G.PLATYNATOR_CURRENT_PROFILE == entry.name
     end,
 })

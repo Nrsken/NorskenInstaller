@@ -22,4 +22,10 @@ tinsert(NRSKNUI.Imports, {
         end
         done(ok)
     end,
+    Has = function(entry)
+        return _G.DetailsAPI:GetProfileKeys()[entry.name] == true
+    end,
+    IsActive = function(entry)
+        return _G.DetailsAPI:GetCurrentProfileKey() == entry.name
+    end,
 })

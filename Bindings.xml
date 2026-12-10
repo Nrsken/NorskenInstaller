@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="NORSKENINSTALLER_TOGGLE" category="BINDING_HEADER_NORSKENINSTALLER">
+        NorskenInstaller:ToggleOptions()
+    </Binding>
+</Bindings>

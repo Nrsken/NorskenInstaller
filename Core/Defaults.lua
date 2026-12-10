@@ -8,7 +8,6 @@ NRSKNUI.Defaults = {
         Theme = NRSKNUI.GUI:NewThemeStore(),
     },
     char = {
-        Applied = {}, -- For addons that pick their profile per character
         Skipped = {},
     },
 }

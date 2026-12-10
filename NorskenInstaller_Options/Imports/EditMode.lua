@@ -70,12 +70,13 @@ local function Import(entry, done)
     done(true)
 end
 
+-- Its index as SetActiveLayout takes it, nil once the layout is gone
 ---@param entry NorskenInstaller.Entry
-local function Apply(entry)
+---@return integer?
+local function FindLayout(entry)
     for i, layout in ipairs(AllLayouts().layouts) do
         if layout.layoutName == entry.name then
-            SetActiveLayout(i)
-            return
+            return i
         end
     end
 end
@@ -95,7 +96,14 @@ tinsert(NRSKNUI.Imports, {
     color = 'ffd100',
     Open = OpenEditMode,
     needsReload = true,
-    perCharacter = true,
     Import = Import,
-    Apply = Apply,
+    Has = function(entry)
+        return FindLayout(entry) ~= nil
+    end,
+    IsActive = function(entry)
+        return GetLayouts().activeLayout == FindLayout(entry)
+    end,
+    Apply = function(entry)
+        SetActiveLayout(FindLayout(entry))
+    end,
 })

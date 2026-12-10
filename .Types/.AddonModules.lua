@@ -9,18 +9,18 @@
 ---@field BANNER_TYPE string the step banner's Kaji widget type, from NorskenInstaller_Options/Banner.lua
 ---@field HOME string the home page's sidebar key, which the window's home button opens
 ---@field reloadPending? boolean something imported this session only shows after a reload
+---@field DevExporters? table<string, fun(entry: NorskenInstaller.Entry)> by import key, set by a dev addon, a step shows Export for each
 
 ---@class NorskenInstaller.DBObject : AceDBObject-3.0
 ---@field global NorskenInstaller.Global
 ---@field char NorskenInstaller.Char
 
 ---@class NorskenInstaller.Global
----@field Imported table<string, string> 'key:name' to the version imported on this account
+---@field Imported table<string, string> 'key:name' to the version last imported, which no addon can tell us
 ---@field Theme table
 ---@field GUIState? table the window's saved position and size
 
 ---@class NorskenInstaller.Char
----@field Applied table<string, string> 'key:name' to the version this character switched to
 ---@field Skipped table<string, true> import keys this character chose to skip
 
 ---A step's banner, its widget config
@@ -43,6 +43,10 @@
 ---@field text string
 ---@field icon? number|string a NorskenAuras group's display icon
 
+---A NorskenAuras group, which the build script always gives a uid
+---@class NorskenInstaller.GroupEntry : NorskenInstaller.Entry
+---@field uid string its root display's
+
 ---How one addon's strings go in
 ---@class NorskenInstaller.Import
 ---@field key string its Data file's name
@@ -53,6 +57,7 @@
 ---@field icon? string its banner icon, else its TOC IconTexture
 ---@field Open fun() its settings, from a click on the banner icon
 ---@field needsReload? boolean an import only shows after a reload
----@field perCharacter? boolean each character picks its own profile, so an alt switches to it too
 ---@field Import fun(entry: NorskenInstaller.Entry, done: fun(ok: boolean))
+---@field Has? fun(entry: NorskenInstaller.Entry): boolean whether the addon still has it, else only the record says
+---@field IsActive? fun(entry: NorskenInstaller.Entry): boolean whether this character uses it, set when each picks its own
 ---@field Apply? fun(entry: NorskenInstaller.Entry) the switch without importing, else an alt imports again

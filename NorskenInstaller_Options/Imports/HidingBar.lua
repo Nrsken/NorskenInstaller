@@ -43,8 +43,18 @@ tinsert(NRSKNUI.Imports, {
     kind = 'profile',
     color = 'FF6C89D9',
     Open = function() SlashCmdList.HIDINGBAR() end,
-    perCharacter = true,
     Import = Import,
+    Has = function(entry)
+        for _, profile in ipairs(_G.HidingBarAddon.profiles) do
+            if profile.name == entry.name then
+                return true
+            end
+        end
+        return false
+    end,
+    IsActive = function(entry)
+        return _G.HidingBarAddon.charDB.currentProfileName == entry.name
+    end,
     Apply = function(entry)
         _G.HidingBarAddon:setProfile(entry.name)
     end,

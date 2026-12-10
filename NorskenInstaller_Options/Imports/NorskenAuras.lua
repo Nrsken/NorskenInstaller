@@ -43,4 +43,8 @@ tinsert(NRSKNUI.Imports, {
     color = 'd9ff63',
     Open = function() _G.NorskenAuras:OpenOptions() end,
     Import = Import,
+    ---@param entry NorskenInstaller.GroupEntry
+    Has = function(entry)
+        return _G.NorskenAurasAPI:HasDisplay(entry.uid)
+    end,
 })
