@@ -21,10 +21,13 @@ local function Import(entry, done)
     local hidingBar = _G.HidingBarAddon
     local profile = NRSKNUI:DecodeTable(entry.text, Base64Variant.StandardUrlSafe)
     profile.name = entry.name
+    profile.isDefault = nil
 
-    -- An update replaces the profile the last import made
+    -- An update replaces the profile the last import made, keeping its default mark
+    -- as a character with no profile picked loads the default and errors without one
     for i, existing in ipairs(hidingBar.profiles) do
         if existing.name == entry.name then
+            profile.isDefault = existing.isDefault
             tremove(hidingBar.profiles, i)
             break
         end
